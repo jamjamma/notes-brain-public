@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  launchd job: run the deterministic notes-brain pipeline once a day.
+
+  Install (edit the two paths to match your machine first):
+    cp _config/exporter/com.notesbrain.export.plist ~/Library/LaunchAgents/
+    launchctl load ~/Library/LaunchAgents/com.notesbrain.export.plist
+  Run once now:
+    launchctl start com.notesbrain.export
+  Uninstall:
+    launchctl unload ~/Library/LaunchAgents/com.notesbrain.export.plist
+
+  First run will prompt for Automation permission to control Notes (System
+  Settings > Privacy & Security > Automation). Grant it once.
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.notesbrain.export</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>/path/to/notes-brain/_config/exporter/run_pipeline.sh</string>
+  </array>
+
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key><integer>8</integer>
+    <key>Minute</key><integer>30</integer>
+  </dict>
+
+  <key>StandardOutPath</key>
+  <string>/path/to/notes-brain/_config/exporter/pipeline.log</string>
+  <key>StandardErrorPath</key>
+  <string>/path/to/notes-brain/_config/exporter/pipeline.err.log</string>
+
+  <key>RunAtLoad</key>
+  <false/>
+</dict>
+</plist>

@@ -1,0 +1,11 @@
+00_inbox/seed/business_idea/sample-app-idea.md
+00_inbox/seed/business_idea/sample-idea.md
+00_inbox/seed/recipe/sample-banana-bread.md
+00_inbox/seed/reference/sample-home-network.md
+00_inbox/seed/reference/sample-wifi-and-codes.md
+00_inbox/seed/schedule/sample-trip-itinerary.md
+00_inbox/seed/shopping/sample-grocery-list.md
+00_inbox/seed/thought/sample-on-note-taking.md
+00_inbox/seed/thought/sample-reflection.md
+00_inbox/seed/work/sample-interview-prep.md
+00_inbox/seed/work/sample-standup-notes.md

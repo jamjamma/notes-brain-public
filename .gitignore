@@ -1,0 +1,27 @@
+# Secrets must never enter history. The exporter scrubs known patterns,
+# but ignore anything that looks like a credential dump as a backstop.
+*.env
+.env*
+!.env.example
+*secret*
+*credentials*
+**/raw-unscrubbed/**
+
+# OS / editor
+.DS_Store
+*.swp
+
+# Obsidian per-vault config (each person's local UI state)
+.obsidian/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Exporter state + logs are local-only (per-machine note ids + timestamps)
+_config/exporter/state.json
+_config/exporter/*.log
+
+# Quarantined notes pending review (git history still holds the originals)
+04_archive/_trash/
